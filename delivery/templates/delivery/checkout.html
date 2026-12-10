@@ -1,0 +1,261 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Secure Checkout</title>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/customer.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/checkout.css' %}">
+</head>
+
+<body class="customer-body">
+
+    <header class="customer-navbar">
+        <div class="customer-logo">
+            Flavor<span>Flow.</span>
+        </div>
+
+        <div class="customer-nav-right">
+            <span>Welcome, {{ username }}!</span>
+
+            <a href="{% url 'view_cart' username %}"
+               class="customer-logout">
+                Back to Cart
+            </a>
+        </div>
+    </header>
+
+
+    <main class="ff-checkout-main">
+
+        <section class="ff-checkout-heading">
+            <span class="ff-checkout-tag">ALMOST THERE</span>
+
+            <h1>Complete Your Order</h1>
+
+            <p>Review your order details and make a secure payment.</p>
+        </section>
+
+
+        {% if error %}
+
+            <div class="ff-checkout-error">
+                <h3>Unable to Proceed</h3>
+                <p>{{ error }}</p>
+
+                <a href="{% url 'view_cart' username %}">
+                    Return to Cart
+                </a>
+            </div>
+
+        {% else %}
+
+            <div class="ff-checkout-layout">
+
+                <!-- Order Summary -->
+                <section class="ff-checkout-card">
+
+                    <div class="ff-checkout-card-heading">
+                        <div>
+                            <span>YOUR ORDER</span>
+                            <h2>Order Summary</h2>
+                        </div>
+                    </div>
+
+                    <div class="ff-checkout-items">
+
+                        {% for cart_item in cart_items %}
+
+                            <div class="ff-checkout-item">
+
+                                <div class="ff-checkout-item-image">
+                                    <img
+                                        src="{{ cart_item.item.picture }}"
+                                        alt="{{ cart_item.item.name }}"
+                                    >
+                                </div>
+
+                                <div class="ff-checkout-item-info">
+                                    <h3>{{ cart_item.item.name }}</h3>
+
+                                    <p>
+                                        {{ cart_item.item.restaurant.name }}
+                                    </p>
+
+                                    <span>
+                                        Quantity: {{ cart_item.quantity }}
+                                    </span>
+                                </div>
+
+                                <strong>
+                                    ₹{{ cart_item.subtotal|floatformat:2 }}
+                                </strong>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="ff-checkout-total">
+                        <span>Grand Total</span>
+
+                        <strong>
+                            ₹{{ total_price|floatformat:2 }}
+                        </strong>
+                    </div>
+
+                </section>
+
+
+                <!-- Delivery and Payment -->
+                <aside class="ff-checkout-card ff-payment-card">
+
+                    <div class="ff-checkout-card-heading">
+                        <div>
+                            <span>DELIVERY DETAILS</span>
+                            <h2>Delivery Address</h2>
+                        </div>
+                    </div>
+
+                    <div class="ff-delivery-address">
+                        <div class="ff-address-icon">⌖</div>
+
+                        <div>
+                            <strong>{{ customer.username }}</strong>
+                            <p>{{ customer.address }}</p>
+                            <p>{{ customer.mobile }}</p>
+                        </div>
+                    </div>
+
+                    <div class="ff-payment-divider"></div>
+
+                    <div class="ff-payment-details">
+                        <h3>Payment Details</h3>
+
+                        <div>
+                            <span>Payment Method</span>
+                            <strong>Razorpay</strong>
+                        </div>
+
+                        <div>
+                            <span>Amount to Pay</span>
+                            <strong>₹{{ total_price|floatformat:2 }}</strong>
+                        </div>
+                    </div>
+
+                    <button type="button"
+                            id="rzp-button"
+                            class="ff-pay-button">
+                        Pay ₹{{ total_price|floatformat:2 }} Securely
+                    </button>
+
+                    <p class="ff-payment-note">
+                        Secure payment powered by Razorpay.
+                    </p>
+
+                    <form
+                        id="payment-verification-form"
+                        method="POST"
+                        action="{% url 'verify_payment' username %}"
+                        hidden
+                    >
+                        {% csrf_token %}
+
+                        <input type="hidden"
+                               name="razorpay_order_id"
+                               id="razorpay_order_id">
+
+                        <input type="hidden"
+                               name="razorpay_payment_id"
+                               id="razorpay_payment_id">
+
+                        <input type="hidden"
+                               name="razorpay_signature"
+                               id="razorpay_signature">
+                    </form>
+
+                </aside>
+
+            </div>
+
+        {% endif %}
+
+    </main>
+
+
+    <footer class="customer-footer">
+        <p>© 2026 FlavorFlow. All rights reserved.</p>
+        <span>Taste in Motion.</span>
+    </footer>
+
+
+    {% if not error %}
+
+    <script>
+        const options = {
+            key: "{{ razorpay_key_id|escapejs }}",
+            amount: "{{ amount_in_paise }}",
+            currency: "INR",
+            name: "FlavorFlow",
+            description: "Food Order Payment",
+            order_id: "{{ razorpay_order_id|escapejs }}",
+
+            prefill: {
+                name: "{{ customer.username|escapejs }}",
+                email: "{{ customer.email|escapejs }}",
+                contact: "{{ customer.mobile|escapejs }}"
+            },
+
+            theme: {
+                color: "#F26A35"
+            },
+
+            handler: function(response) {
+
+                document.getElementById(
+                    "razorpay_order_id"
+                ).value = response.razorpay_order_id;
+
+                document.getElementById(
+                    "razorpay_payment_id"
+                ).value = response.razorpay_payment_id;
+
+                document.getElementById(
+                    "razorpay_signature"
+                ).value = response.razorpay_signature;
+
+                document.getElementById(
+                    "payment-verification-form"
+                ).submit();
+            },
+
+            modal: {
+                ondismiss: function() {
+                    console.log("Payment window closed.");
+                }
+            }
+        };
+
+        const razorpay = new Razorpay(options);
+
+        document.getElementById("rzp-button").addEventListener(
+            "click",
+            function(event) {
+                event.preventDefault();
+                razorpay.open();
+            }
+        );
+    </script>
+
+    {% endif %}
+
+</body>
+</html>

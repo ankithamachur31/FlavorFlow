@@ -1,0 +1,74 @@
+/* My Orders page */
+.orders-main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+.orders-title { margin: 0 0 6px; font-size: 32px; color: #192B3A; }
+.orders-subtitle { margin: 0 0 28px; font-size: 14px; color: #6F7B85; }
+
+.order-card {
+    background: #FFFFFF;
+    border: 1px solid #EDE7E0;
+    border-radius: 14px;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(25, 43, 58, 0.06);
+}
+.order-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 24px;
+    background: #192B3A;
+    color: #FFFFFF;
+}
+.order-head h2 { margin: 0 0 4px; font-size: 18px; color: #FFFFFF; }
+.order-head p { margin: 0; font-size: 12px; color: #C9D2DA; }
+
+.order-badges { display: flex; gap: 8px; }
+.order-badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #FFF0E8;
+    color: #DF5525;
+}
+.order-badge.paid { background: #E3F4E8; color: #258447; }
+
+.order-body { padding: 6px 24px 20px; }
+.order-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #EDE7E0;
+    font-size: 15px;
+}
+.order-line small { display: block; margin-top: 4px; font-size: 12px; color: #84909A; }
+.order-line strong { white-space: nowrap; }
+
+.order-address { margin: 16px 0; font-size: 13px; line-height: 1.6; color: #6F7B85; }
+.order-address span { display: block; font-weight: 700; color: #192B3A; }
+
+.order-total {
+    display: flex;
+    justify-content: space-between;
+    padding-top: 16px;
+    border-top: 2px dashed #EDE7E0;
+    font-size: 18px;
+    font-weight: 700;
+}
+.order-total strong { color: #F26A35; }
+
+.orders-empty { text-align: center; padding: 50px 20px; background: #FFFFFF; border-radius: 14px; }
+.orders-button {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 7px;
+    background: #F26A35;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.orders-button:hover { background: #DF5525; }

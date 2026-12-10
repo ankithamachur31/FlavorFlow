@@ -1,0 +1,71 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlavorFlow | My Orders</title>
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/customer.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'delivery/css/orders.css' %}">
+</head>
+<body class="customer-body">
+
+    <header class="customer-navbar">
+        <div class="customer-logo">Flavor<span>Flow.</span></div>
+        <div class="customer-nav-right">
+            <span>Welcome, {{ username }}!</span>
+            <a href="{% url 'customer_home' username %}" class="customer-logout">Home</a>
+        </div>
+    </header>
+
+    <main class="orders-main">
+        <h1 class="orders-title">My Orders</h1>
+        <p class="orders-subtitle">Your paid orders, newest first.</p>
+
+        {% for order in order_list %}
+            <section class="order-card">
+                <div class="order-head">
+                    <div>
+                        <h2>Order #{{ order.id }}</h2>
+                        <p>{{ order.created_at|date:"d M Y, g:i A" }}</p>
+                    </div>
+                    <div class="order-badges">
+                        <span class="order-badge paid">{{ order.payment_status }}</span>
+                        <span class="order-badge">{{ order.status }}</span>
+                    </div>
+                </div>
+
+                <div class="order-body">
+                    {% for order_item in order.order_items.all %}
+                        <div class="order-line">
+                            <div>
+                                {{ order_item.item_name }}
+                                <small>Qty {{ order_item.quantity }} × ₹{{ order_item.unit_price }}</small>
+                            </div>
+                            <strong>₹{{ order_item.subtotal }}</strong>
+                        </div>
+                    {% endfor %}
+
+                    <p class="order-address">
+                        <span>Delivery address</span>
+                        {{ order.delivery_address }}
+                    </p>
+
+                    <div class="order-total">
+                        <span>Total paid</span>
+                        <strong>₹{{ order.total_amount }}</strong>
+                    </div>
+                </div>
+            </section>
+        {% empty %}
+            <div class="orders-empty">
+                <p>You haven't placed any orders yet.</p>
+            </div>
+        {% endfor %}
+
+        <a href="{% url 'customer_home' username %}" class="orders-button">Continue Shopping</a>
+    </main>
+
+</body>
+</html>

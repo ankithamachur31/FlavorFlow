@@ -1,0 +1,438 @@
+
+/* ==========================================
+   FLAVORFLOW - AUTHENTICATION STYLES
+   Applies to: signin.html and signup.html
+========================================== */
+
+
+/* ==========================================
+   1. GLOBAL AUTHENTICATION STYLES
+========================================== */
+
+.auth-body {
+    min-height: 100vh;
+    background: #FFF8F0;
+    color: #192B3A;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+
+/* ==========================================
+   2. LEFT VISUAL SECTION
+========================================== */
+
+.auth-visual {
+    background: #192B3A;
+    color: #FFFFFF;
+    padding: 45px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-logo {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.auth-logo span {
+    color: #F26A35;
+}
+
+.visual-content {
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+}
+
+.visual-tag {
+    display: inline-block;
+    background: rgba(242, 106, 53, 0.15);
+    color: #FF9B70;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+}
+
+.visual-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(35px, 4vw, 50px);
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+}
+
+.visual-content p {
+    color: #C4CDD4;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.food-visual {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: #FCE1CD;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 120px;
+    margin: 40px auto 0;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    animation: foodFloat 3s ease-in-out infinite;
+}
+
+@keyframes foodFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+.visual-footer {
+    color: #AAB6BF;
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   3. RIGHT FORM SECTION
+========================================== */
+
+.auth-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 8%;
+    background: #FFF8F0;
+}
+
+.auth-form-wrapper {
+    width: 100%;
+    max-width: 420px;
+}
+
+.mobile-logo {
+    display: none;
+    font-size: 25px;
+    font-weight: 800;
+    color: #192B3A;
+    margin-bottom: 40px;
+}
+
+.mobile-logo span {
+    color: #F26A35;
+}
+
+
+/* ==========================================
+   4. FORM HEADING
+========================================== */
+
+.form-heading {
+    margin-bottom: 35px;
+}
+
+.form-tag {
+    color: #F26A35;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.form-heading h2 {
+    color: #192B3A;
+    font-size: 36px;
+    font-weight: 800;
+    margin: 13px 0;
+    letter-spacing: -1px;
+}
+
+.form-heading p {
+    color: #7B8790;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ==========================================
+   5. FORM GROUPS AND INPUT FIELDS
+========================================== */
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+.form-group label {
+    display: block;
+    color: #192B3A;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #E6DED5;
+    border-radius: 9px;
+    background: #FFFFFF;
+    color: #192B3A;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #A7ADB3;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #F26A35;
+    box-shadow: 0 0 0 3px rgba(242, 106, 53, 0.10);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+
+/* ==========================================
+   6. PASSWORD FIELD
+========================================== */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    color: #F26A35;
+    padding: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+}
+
+.toggle-password:hover {
+    background: none;
+    color: #DF5525;
+    transform: translateY(-50%);
+}
+
+
+/* ==========================================
+   7. SUBMIT BUTTON
+========================================== */
+
+.auth-submit {
+    width: 100%;
+    padding: 16px;
+    margin-top: 10px;
+    background: #F26A35;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-submit:hover {
+    background: #DF5525;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(242, 106, 53, 0.2);
+}
+
+
+/* ==========================================
+   8. DIVIDER
+========================================== */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0 22px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #E6DED5;
+}
+
+.auth-divider span {
+    color: #9AA1A7;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+
+/* ==========================================
+   9. SIGNUP AND SIGNIN LINKS
+========================================== */
+
+.auth-switch {
+    color: #7B8790;
+    font-size: 13px;
+    text-align: center;
+}
+
+.auth-switch a {
+    color: #F26A35;
+    font-weight: 700;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+.back-home {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    color: #192B3A;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    color: #F26A35;
+}
+
+
+/* ==========================================
+   10. SIGNUP PAGE SPACING
+========================================== */
+
+.auth-form-wrapper form {
+    margin-bottom: 5px;
+}
+
+.auth-form-wrapper .form-group {
+    margin-bottom: 18px;
+}
+
+
+/* ==========================================
+   11. TABLET RESPONSIVENESS
+========================================== */
+
+@media (max-width: 850px) {
+
+    .auth-container {
+        grid-template-columns: 0.85fr 1fr;
+    }
+
+    .auth-visual {
+        padding: 35px 8%;
+    }
+
+    .visual-content h1 {
+        font-size: 35px;
+    }
+
+    .food-visual {
+        width: 170px;
+        height: 170px;
+        font-size: 90px;
+    }
+
+}
+
+
+/* ==========================================
+   12. MOBILE RESPONSIVENESS
+========================================== */
+
+@media (max-width: 650px) {
+
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+        padding: 40px 7%;
+    }
+
+    .auth-form-wrapper {
+        max-width: 450px;
+    }
+
+    .mobile-logo {
+        display: block;
+    }
+
+    .form-heading h2 {
+        font-size: 32px;
+    }
+
+}
+
+
+/* ==========================================
+   13. SMALL MOBILE SCREENS
+========================================== */
+
+@media (max-width: 380px) {
+
+    .auth-form-section {
+        padding: 30px 5%;
+    }
+
+    .form-heading h2 {
+        font-size: 28px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .auth-submit {
+        padding: 14px;
+    }
+
+}

@@ -1,0 +1,215 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/admin.css' %}">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                Flavor<span>Flow.</span>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'admin_home' %}" class="sidebar-link active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'open_add_restaurant' %}" class="sidebar-link">
+                    <span>＋</span>
+                    Add Restaurant
+                </a>
+
+                <a href="{% url 'open_show_restaurants' %}" class="sidebar-link">
+                    <span>▤</span>
+                    Show Restaurants
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+                <!-- Logout -->
+                <a href="{% url 'admin_logout' %}" class="sidebar-link logout-link">
+                    <span>↪</span>
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="admin-main">
+
+            <!-- Top Header -->
+            <header class="admin-header">
+
+                <div>
+                    <span class="header-label">ADMINISTRATION</span>
+                    <h2>Dashboard Overview</h2>
+                </div>
+
+                <div class="header-right">
+                    <div class="admin-status">
+                        <span></span>
+                        System Active
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Section -->
+            <section class="admin-welcome">
+
+                <div>
+                    <span class="welcome-tag">YOUR CONTROL CENTER</span>
+
+                    <h1>Welcome back, Admin! 👋</h1>
+
+                    <p>
+                        Manage your restaurants and keep
+                        everything running smoothly.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
+                    🍽️
+                </div>
+
+            </section>
+
+
+            <!-- Statistics -->
+            <section class="stats-section">
+
+                <div class="section-title">
+                    <div>
+                        <h3>Overview</h3>
+                        <p>Your restaurant management workspace</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">🍴</div>
+
+                        <div>
+                            <p>Restaurant Management</p>
+                            <h3>Manage</h3>
+                            <small>View and manage restaurants</small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">＋</div>
+
+                        <div>
+                            <p>Quick Action</p>
+                            <h3>Add New</h3>
+                            <small>Register a new restaurant</small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="actions-section">
+
+                <div class="section-title">
+                    <div>
+                        <h3>Quick Actions</h3>
+                        <p>Choose what you want to do next</p>
+                    </div>
+                </div>
+
+                <div class="actions-grid">
+
+                    <div class="action-card">
+
+                        <div class="action-icon">🏪</div>
+
+                        <h3>Add Restaurant</h3>
+
+                        <p>
+                            Add a new restaurant to the
+                            FlavorFlow platform.
+                        </p>
+
+                        <a href="{% url 'open_add_restaurant' %}" class="action-btn">
+                            Add Restaurant →
+                        </a>
+
+                    </div>
+
+
+                    <div class="action-card">
+
+                        <div class="action-icon">📋</div>
+
+                        <h3>Show Restaurants</h3>
+
+                        <p>
+                            Explore and manage your
+                            existing restaurant listings.
+                        </p>
+
+                        <a href="{% url 'open_show_restaurants' %}" class="action-btn">
+                            View Restaurants →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+
+                <p>© 2026 FlavorFlow. Admin Dashboard.</p>
+
+                <span>Taste in Motion. ❤️</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,271 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | My Cart</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/customer.css' %}">
+</head>
+
+<body class="customer-body">
+
+    <!-- Navbar -->
+    <header class="customer-navbar">
+
+        <div class="customer-logo">
+            Flavor<span>Flow.</span>
+        </div>
+
+        <div class="customer-nav-right">
+
+            <span>Welcome, {{ username }}!</span>
+
+            <a href="{% url 'customer_home' username %}"
+               class="customer-logout">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="customer-main">
+
+        <!-- Welcome Banner -->
+        <section class="customer-welcome">
+
+            <div>
+                <span class="customer-tag">YOUR SELECTION</span>
+
+                <h1>My Shopping Cart 🛒</h1>
+
+                <p>
+                    Review your favourite dishes before placing your order.
+                </p>
+            </div>
+
+            <div class="customer-welcome-icon">
+                🍽️
+            </div>
+
+        </section>
+
+
+        <!-- Cart Section -->
+        <section class="food-menu-section">
+
+            <div class="food-menu-heading">
+
+                <div>
+                    <h2>Your Cart Items</h2>
+
+                    <p>
+                        You have {{ total_quantity }} item(s) in your cart.
+                    </p>
+                </div>
+
+                <span class="food-count">
+                    {{ cartItemList|length }} Dishes
+                </span>
+
+            </div>
+
+
+            {% if cartItemList %}
+
+                <div class="cart-items-container">
+
+                    {% for cart_item in cartItemList %}
+
+                        <div class="cart-item-card">
+
+                            <!-- Food Image -->
+                            <div class="cart-item-image">
+
+                                <img src="{{ cart_item.item.picture }}"
+                                     alt="{{ cart_item.item.name }}">
+
+                            </div>
+
+
+                            <!-- Food Details -->
+                            <div class="cart-item-details">
+
+                                <h3>{{ cart_item.item.name }}</h3>
+
+                                <p class="food-description">
+                                    {{ cart_item.item.restaurant.name }}
+                                </p>
+
+                                <p class="cart-unit-price">
+                                    ₹{{ cart_item.item.price }} per item
+                                </p>
+
+
+                                <!-- Quantity Controls -->
+                                <div class="cart-quantity-controls">
+
+                                    <form action="{% url 'update_cart_quantity' cart_item.id username %}"
+                                          method="POST">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="decrease">
+
+                                        <button type="submit"
+                                                class="quantity-btn"
+                                                {% if cart_item.quantity <= 1 %}disabled{% endif %}>
+                                            −
+                                        </button>
+
+                                    </form>
+
+
+                                    <span class="cart-quantity">
+                                        {{ cart_item.quantity }}
+                                    </span>
+
+
+                                    <form action="{% url 'update_cart_quantity' cart_item.id username %}"
+                                          method="POST">
+
+                                        {% csrf_token %}
+
+                                        <input type="hidden"
+                                               name="action"
+                                               value="increase">
+
+                                        <button type="submit"
+                                                class="quantity-btn">
+                                            +
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Subtotal and Remove -->
+                            <div class="cart-item-right">
+
+                                <strong class="cart-subtotal">
+                                    ₹{{ cart_item.subtotal|floatformat:2 }}
+                                </strong>
+
+                                <form action="{% url 'remove_from_cart' cart_item.id username %}"
+                                      method="POST"
+                                      onsubmit="return confirm('Remove this item from your cart?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="remove-cart-btn">
+                                        Remove
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+
+                <!-- Cart Summary -->
+                <div class="cart-summary">
+
+                    <div class="cart-summary-row">
+
+                        <span>Total Quantity</span>
+
+                        <strong>{{ total_quantity }}</strong>
+
+                    </div>
+
+
+                    <div class="cart-summary-row cart-grand-total">
+
+                        <span>Grand Total</span>
+
+                        <strong>
+                            ₹{{ total|floatformat:2 }}
+                        </strong>
+
+                    </div>
+
+
+                    <!-- Clear Cart -->
+                    <form action="{% url 'clear_cart' username %}"
+                          method="POST"
+                          onsubmit="return confirm('Are you sure you want to clear your entire cart?');">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="clear-cart-btn">
+                            Clear Cart
+                        </button>
+
+                    </form>
+
+
+                    <a href="{% url 'checkout' username %}" class="checkout-btn">
+    Proceed to Checkout
+</a>
+
+                </div>
+
+
+            {% else %}
+
+                <!-- Empty Cart -->
+                <div class="food-empty-state">
+
+                    <div>🛒</div>
+
+                    <h3>Your Cart is Empty</h3>
+
+                    <p>
+                        You haven't added any food items yet.
+                        Explore our restaurants and find something delicious!
+                    </p>
+
+                    <a href="{% url 'customer_home' username %}"
+                       class="continue-shopping-btn">
+                        Browse Restaurants
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="customer-footer">
+
+            <p>© 2026 FlavorFlow. All rights reserved.</p>
+
+            <span>Taste in Motion. ❤️</span>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

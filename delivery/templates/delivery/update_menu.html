@@ -1,0 +1,368 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Menu Management</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/admin.css' %}">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                Flavor<span>Flow.</span>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="{% url 'admin_home' %}" class="sidebar-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'open_add_restaurant' %}" class="sidebar-link">
+                    <span>＋</span>
+                    Add Restaurant
+                </a>
+
+                <a href="{% url 'open_show_restaurants' %}" class="sidebar-link active">
+                    <span>▤</span>
+                    Show Restaurants
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Header -->
+            <header class="admin-header">
+
+                <div>
+                    <span class="header-label">RESTAURANT MANAGEMENT</span>
+                    <h2>Menu Management</h2>
+                </div>
+
+                <div class="admin-status">
+                    <span></span>
+                    Admin Panel
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Banner -->
+            <section class="admin-welcome">
+
+                <div>
+
+                    <span class="welcome-tag">MANAGE YOUR FOOD COLLECTION</span>
+
+                    <h1>Every dish has a story! 🍽️</h1>
+
+                    <p>
+                        Manage your restaurant's menu and
+                        introduce delicious choices to customers.
+                    </p>
+
+                </div>
+
+                <div class="welcome-icon">
+                    🍕
+
+                </div>
+
+            </section>
+
+
+            <!-- Existing Menu Items -->
+            <section class="menu-section">
+
+                <div class="menu-section-heading">
+
+                    <div>
+                        <h3>Existing Menu Items</h3>
+
+                        <p>
+                            View the food items currently available
+                            in your restaurant.
+                        </p>
+                    </div>
+
+                    <a href="#add-menu" class="menu-add-shortcut">
+                        + Add New Item
+                    </a>
+
+                </div>
+
+
+                <div class="menu-grid">
+
+                    {% for item in itemList %}
+
+                    <div class="menu-card">
+
+                        <div class="menu-image-wrapper">
+
+                            <img
+                                src="{{ item.picture }}"
+                                alt="{{ item.name }}"
+                                class="menu-image"
+                            >
+
+                            {% if item.vegeterian %}
+                                <span class="food-badge veg">
+                                    <span></span> VEG
+                                </span>
+                            {% else %}
+                                <span class="food-badge nonveg">
+                                    <span></span> NON-VEG
+                                </span>
+                            {% endif %}
+
+                        </div>
+
+
+                        <div class="menu-card-content">
+
+                            <h3>{{ item.name }}</h3>
+
+                            <p class="menu-description">
+                                {{ item.description }}
+                            </p>
+
+                            <div class="menu-card-footer">
+
+                                <strong class="menu-price">
+                                    ₹{{ item.price }}
+                                </strong>
+
+                                <span class="menu-category">
+                                    Food Item
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {% empty %}
+
+                    <div class="empty-menu">
+
+                        <div>🍽️</div>
+
+                        <h3>No Menu Items Yet</h3>
+
+                        <p>
+                            Your restaurant menu is empty.
+                            Start by adding your first delicious item!
+                        </p>
+
+                        <a href="#add-menu" class="menu-add-shortcut">
+                            + Add First Item
+                        </a>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Menu Item Form -->
+            <section class="add-menu-section" id="add-menu">
+
+                <div class="add-menu-heading">
+
+                    <div>
+                        <span class="form-tag">EXPAND YOUR MENU</span>
+
+                        <h2>Add New Menu Item</h2>
+
+                        <p>
+                            Enter the food details to add
+                            a new item to your restaurant menu.
+                        </p>
+                    </div>
+
+                    <div class="add-menu-icon">
+                        🥗
+                    </div>
+
+                </div>
+
+
+                <form
+                    action="{% url 'update_menu' restaurant.id %}"
+                    method="post"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="menu-form-grid">
+
+
+                        <!-- Item Name -->
+                        <div class="form-group">
+
+                            <label for="name">
+                                Item Name <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Example: Paneer Butter Masala"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Price -->
+                        <div class="form-group">
+
+                            <label for="price">
+                                Price (₹) <span>*</span>
+                            </label>
+
+                            <input
+                                type="number"
+                                id="price"
+                                name="price"
+                                placeholder="Enter item price"
+                                min="0"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Description -->
+                        <div class="form-group full-width">
+
+                            <label for="description">
+                                Description <span>*</span>
+                            </label>
+
+                            <textarea
+                                id="description"
+                                name="description"
+                                rows="4"
+                                placeholder="Describe the ingredients and taste of your food item..."
+                                required
+                            ></textarea>
+
+                        </div>
+
+
+                        <!-- Picture URL -->
+                        <div class="form-group full-width">
+
+                            <label for="picture">
+                                Food Image URL
+                            </label>
+
+                            <input
+                                type="url"
+                                id="picture"
+                                name="picture"
+                                placeholder="https://example.com/food-image.jpg"
+                            >
+
+                            <small class="menu-help">
+                                Provide a publicly accessible image URL.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Vegetarian -->
+                        <div class="form-group full-width">
+
+                            <label class="veg-label" for="vegeterian">
+
+                                <input
+                                    type="checkbox"
+                                    id="vegeterian"
+                                    name="vegeterian"
+                                >
+
+                                <span>🌱 This is a vegetarian food item</span>
+
+                            </label>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Form Actions -->
+                    <div class="menu-form-actions">
+
+                        <button type="reset" class="menu-reset-btn">
+                            Clear Form
+                        </button>
+
+                        <button type="submit" class="menu-submit-btn">
+                            + Add Menu Item
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+
+                <p>© 2026 FlavorFlow. Admin Dashboard.</p>
+
+                <span>Taste in Motion. ❤️</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

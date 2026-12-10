@@ -1,0 +1,455 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Restaurant Menu</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/customer.css' %}?v=2">
+    <link rel="stylesheet" href="{% static 'delivery/css/assistant.css' %}?v=2">
+</head>
+
+<body class="customer-body">
+
+    <!-- Navbar -->
+    <header class="customer-navbar">
+
+        <div class="customer-logo">
+            Flavor<span>Flow.</span>
+        </div>
+
+        <div class="customer-nav-right">
+
+            <span>Welcome, {{ username }}!</span>
+
+            <a href="{% url 'view_cart' username %}" class="customer-logout">
+                Go to Cart
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- Main Content -->
+    <main class="customer-main">
+
+        <!-- Welcome Banner -->
+        <section class="customer-welcome">
+
+            <div>
+                <span class="customer-tag">EXPLORE OUR MENU</span>
+
+                <h1>Delicious Choices Await! 🍽️</h1>
+
+                <p>
+                    Discover delicious dishes and choose
+                    your favourites.
+                </p>
+            </div>
+
+            <div class="customer-welcome-icon">
+                🥗
+            </div>
+
+        </section>
+
+
+        <!-- Menu Section -->
+        <section class="food-menu-section">
+
+            <!-- Menu Heading -->
+            <div class="food-menu-heading">
+
+                <div>
+                    <h2>{{ restaurant.name }} Menu</h2>
+
+                    <p>
+                        Explore our freshly prepared food items.
+                    </p>
+                </div>
+
+                <span class="food-count">
+                    {{ item_count }} Items
+                </span>
+
+            </div>
+
+
+            <!-- FOOD SEARCH AND FILTERS -->
+            <form
+                method="GET"
+                action="{% url 'view_menu' restaurant.id username %}"
+                class="food-filter-form"
+            >
+
+                <!-- Search Food -->
+                <div class="filter-group search-group">
+
+                    <label for="food-search">
+                        Search Food
+                    </label>
+
+                    <input
+                        type="text"
+                        id="food-search"
+                        name="q"
+                        placeholder="Search for a dish..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+
+                <!-- Food Type -->
+                <div class="filter-group">
+
+                    <label for="food-type">
+                        Food Type
+                    </label>
+
+                    <select name="food_type" id="food-type">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option
+                            value="veg"
+                            {% if food_type == 'veg' %}selected{% endif %}
+                        >
+                            Vegetarian
+                        </option>
+
+                        <option
+                            value="nonveg"
+                            {% if food_type == 'nonveg' %}selected{% endif %}
+                        >
+                            Non-Vegetarian
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Minimum Price -->
+                <div class="filter-group">
+
+                    <label for="min-price">
+                        Minimum Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="min-price"
+                        name="min_price"
+                        min="0"
+                        step="0.01"
+                        placeholder="Min price"
+                        value="{{ min_price }}"
+                    >
+
+                </div>
+
+
+                <!-- Maximum Price -->
+                <div class="filter-group">
+
+                    <label for="max-price">
+                        Maximum Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="max-price"
+                        name="max_price"
+                        min="0"
+                        step="0.01"
+                        placeholder="Max price"
+                        value="{{ max_price }}"
+                    >
+
+                </div>
+
+
+                <!-- Sort By -->
+                <div class="filter-group">
+
+                    <label for="sort-food">
+                        Sort By
+                    </label>
+
+                    <select name="sort" id="sort-food">
+
+                        <option value="">
+                            Default
+                        </option>
+
+                        <option
+                            value="price_low"
+                            {% if sort_by == 'price_low' %}selected{% endif %}
+                        >
+                            Price: Low to High
+                        </option>
+
+                        <option
+                            value="price_high"
+                            {% if sort_by == 'price_high' %}selected{% endif %}
+                        >
+                            Price: High to Low
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Filter Buttons -->
+                <div class="filter-actions">
+
+                    <button type="submit" class="filter-submit">
+                        Apply Filters
+                    </button>
+
+                    <a
+                        href="{% url 'view_menu' restaurant.id username %}"
+                        class="filter-reset"
+                    >
+                        Clear Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- Search Results Count -->
+            <p class="filter-result-count">
+                Showing {{ item_count }} food item(s)
+            </p>
+
+
+            <!-- Food Cards -->
+            <div class="food-menu-grid">
+
+                {% for item in itemList %}
+
+                    <div class="food-card">
+
+                        <!-- Food Image -->
+                        <div class="food-image-wrapper">
+
+                            <img
+                                src="{{ item.picture }}"
+                                alt="{{ item.name }}"
+                            >
+
+                            {% if item.vegeterian %}
+
+                                <span class="food-type-badge veg">
+                                    <span></span>
+                                    VEG
+                                </span>
+
+                            {% else %}
+
+                                <span class="food-type-badge nonveg">
+                                    <span></span>
+                                    NON-VEG
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- Food Details -->
+                        <div class="food-card-content">
+
+                            <h3>{{ item.name }}</h3>
+
+                            <p class="food-description">
+                                {{ item.description }}
+                            </p>
+
+
+                            <div class="food-card-footer">
+
+                                <strong class="food-price">
+                                    ₹{{ item.price }}
+                                </strong>
+
+                                <form
+                                    action="{% url 'add_to_cart' item.id username %}"
+                                    method="POST"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="add-cart-btn"
+                                    >
+                                        + Add to Cart
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% empty %}
+
+                    <!-- No Results -->
+                    <div class="food-empty-state">
+
+                        <div>🍽️</div>
+
+                        <h3>No Food Items Found!</h3>
+
+                        <p>
+                            We couldn't find any dishes matching
+                            your search or filter options.
+                        </p>
+
+                        <a
+                            href="{% url 'view_menu' restaurant.id username %}"
+                            class="filter-reset"
+                        >
+                            View All Food Items
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="customer-footer">
+
+            <p>© 2026 FlavorFlow. All rights reserved.</p>
+
+            <span>Taste in Motion. ❤️</span>
+
+        </footer>
+
+    </main>
+
+<!-- AI Dish Assistant popup -->
+    <button type="button" id="ai-toggle" class="ai-toggle"
+            aria-label="Open dish assistant" aria-expanded="false" aria-controls="ai-panel">💬</button>
+
+    <section id="ai-panel" class="ai-panel" aria-label="Dish assistant" hidden>
+        <div class="ai-header">
+            <div>
+                <strong>FlavorBot</strong>
+                <small>AI can make mistakes. Check before ordering.</small>
+            </div>
+            <button type="button" id="ai-close" class="ai-close" aria-label="Close">×</button>
+        </div>
+
+        <div id="ai-messages" class="ai-messages" aria-live="polite">
+            <div class="ai-bubble">Hi {{ username }}! Tell me your budget or craving and I'll suggest a dish.</div>
+        </div>
+
+        <form id="ai-form" class="ai-form" action="{% url 'dish_assistant' restaurant.id username %}" method="POST">
+            {% csrf_token %}
+            <input type="text" name="question" maxlength="200" required autocomplete="off"
+                   aria-label="Your question" placeholder="e.g. spicy under ₹300">
+            <button type="submit">Send</button>
+        </form>
+    </section>
+
+    <script>
+        const aiToggle = document.getElementById("ai-toggle");
+        const aiPanel = document.getElementById("ai-panel");
+        const aiForm = document.getElementById("ai-form");
+        const aiMessages = document.getElementById("ai-messages");
+        const aiInput = aiForm.querySelector("[name=question]");
+        const addUrl = "{% url 'add_to_cart' 0 username %}";
+
+        function openChat(open) {
+            aiPanel.hidden = !open;
+            aiToggle.setAttribute("aria-expanded", open);
+            if (open) aiInput.focus();
+        }
+
+        aiToggle.addEventListener("click", () => openChat(aiPanel.hidden));
+        document.getElementById("ai-close").addEventListener("click", () => openChat(false));
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") openChat(false); });
+
+        function addMessage(className, text) {
+            const node = document.createElement("div");
+            node.className = className;
+            node.textContent = text;
+            aiMessages.append(node);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+            return node;
+        }
+
+        function addDish(dish) {
+            const row = addMessage("ai-dish", "");
+            const name = document.createElement("span");
+            name.textContent = dish.name + " - ₹" + dish.price;
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = "+ Add";
+            button.addEventListener("click", async () => {
+                button.disabled = true;
+                const body = new FormData();
+                body.append("csrfmiddlewaretoken", aiForm.querySelector("[name=csrfmiddlewaretoken]").value);
+                try {
+                    const response = await fetch(addUrl.replace("/0/", "/" + dish.id + "/"), { method: "POST", body: body });
+                    if (!response.ok || !response.url.includes("/view_menu/")) throw new Error();
+                    button.textContent = "Added ✓";
+                } catch (err) {
+                    button.textContent = "Retry";
+                    button.disabled = false;
+                }
+            });
+
+            row.append(name, button);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+        }
+
+        aiForm.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            const send = aiForm.querySelector("button");
+            if (send.disabled) return;
+
+            const body = new FormData(aiForm);
+            addMessage("ai-bubble user", aiInput.value);
+            aiInput.value = "";
+            send.disabled = true;
+            const reply = addMessage("ai-bubble", "Typing...");
+
+            try {
+                const response = await fetch(aiForm.action, { method: "POST", body: body });
+                const data = await response.json();
+                reply.textContent = data.error || data.message;
+                (data.items || []).forEach(addDish);
+            } catch (err) {
+                reply.textContent = "Could not reach me. Reload the page and try again.";
+            } finally {
+                send.disabled = false;
+                aiMessages.scrollTop = aiMessages.scrollHeight;
+            }
+        });
+    </script>
+
+</body>
+</html>

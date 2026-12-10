@@ -1,0 +1,224 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Create Account</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/auth.css' %}">
+</head>
+
+<body class="auth-body">
+
+    <div class="auth-container">
+
+        <!-- Left Side -->
+        <div class="auth-visual">
+
+            <a href="/" class="auth-logo">
+                Flavor<span>Flow.</span>
+            </a>
+
+            <div class="visual-content">
+
+                <span class="visual-tag">JOIN THE FLAVORFLOW FAMILY</span>
+
+                <h1>Good food tastes even better when shared.</h1>
+
+                <p>
+                    Create your account and explore a world
+                    of delicious food, amazing restaurants
+                    and unforgettable flavours.
+                </p>
+
+                <div class="food-visual">
+                    🍕
+                </div>
+
+            </div>
+
+            <div class="visual-footer">
+                Taste in Motion. ❤️
+            </div>
+
+        </div>
+
+
+        <!-- Right Side -->
+        <div class="auth-form-section">
+
+            <div class="auth-form-wrapper">
+
+                <div class="mobile-logo">
+                    Flavor<span>Flow.</span>
+                </div>
+
+                <div class="form-heading">
+
+                    <span class="form-tag">START YOUR FOOD JOURNEY</span>
+
+                    <h2>Create Account</h2>
+
+                    <p>Fill in your details to get started with FlavorFlow.</p>
+
+                </div>
+
+
+                <!-- Signup Form -->
+                <form action="{% url 'signup' %}" method="post">
+
+                    {% csrf_token %}
+
+                    <!-- Username -->
+                    <div class="form-group">
+
+                        <label for="username">Username</label>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="Choose a username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label for="password">Password</label>
+
+                        <div class="password-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="password-toggle"
+                                onclick="togglePassword()"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Mobile -->
+                    <div class="form-group">
+
+                        <label for="mobile">Mobile Number</label>
+
+                        <input
+                            type="tel"
+                            id="mobile"
+                            name="mobile"
+                            placeholder="Enter your mobile number"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Address -->
+                    <div class="form-group">
+
+                        <label for="address">Delivery Address</label>
+
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="3"
+                            placeholder="Enter your complete address"
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- Submit -->
+                    <button type="submit" class="auth-submit">
+                        Create Account →
+                    </button>
+
+                </form>
+
+
+                <!-- Signin Link -->
+                <div class="auth-divider">
+                    <span>ALREADY A MEMBER?</span>
+                </div>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="open_signin">Sign In</a>
+                </p>
+
+                <a href="/" class="back-home">
+                    ← Back to Home
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Password Visibility -->
+    <script>
+
+        function togglePassword() {
+
+            const password = document.getElementById("password");
+            const toggle = document.getElementById("password-toggle");
+
+            if (password.type === "password") {
+
+                password.type = "text";
+                toggle.innerText = "Hide";
+
+            } else {
+
+                password.type = "password";
+                toggle.innerText = "Show";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

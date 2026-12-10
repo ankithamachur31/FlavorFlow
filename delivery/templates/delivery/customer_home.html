@@ -1,0 +1,231 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Discover Restaurants</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/customer.css' %}">
+</head>
+
+<body class="customer-body">
+
+    <!-- Navigation Bar -->
+    <header class="ff-navbar">
+
+        <a href="{% url 'customer_home' username %}" class="ff-logo">
+            Flavor<span>Flow.</span>
+        </a>
+
+        <nav class="ff-nav-links">
+            <a href="{% url 'customer_home' username %}" class="active">
+                Discover
+            </a>
+
+            <a href="{% url 'view_cart' username %}">
+                My Cart
+            </a>
+        </nav>
+
+        <div class="ff-nav-account">
+
+            <span class="ff-welcome">
+                Welcome, {{ username }}
+            </span>
+
+            <a href="{% url 'customer_logout' %}" class="ff-signout">
+    Logout
+</a>
+
+        </div>
+
+    </header>
+
+
+    <main class="ff-main">
+
+        <!-- Hero Section -->
+        <section class="ff-hero">
+
+            <div class="ff-hero-content">
+
+                <span class="ff-eyebrow">
+                    FLAVORFLOW · TASTE IN MOTION
+                </span>
+
+                <h1>
+                    Good food.<br>
+                    <span>Great moments.</span>
+                </h1>
+
+                <p>
+                    Discover restaurants, explore their menus
+                    and find something delicious for your next meal.
+                </p>
+
+                <a href="#restaurants" class="ff-primary-btn">
+                    Explore restaurants
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <p class="ff-hero-note">
+                    Your next favourite meal is waiting.
+                </p>
+
+            </div>
+
+
+            <!-- Hero Visual -->
+            <div class="ff-hero-visual">
+
+                <div class="ff-hero-visual-content">
+
+                    <span class="ff-visual-label">
+                        YOUR NEXT FOOD DESTINATION
+                    </span>
+
+                    <div class="ff-visual-divider"></div>
+
+                    <h2>
+                        Discover.<br>
+                        Choose.<br>
+                        Enjoy.
+                    </h2>
+
+                    <p>
+                        A world of flavours, all in one place.
+                    </p>
+
+                    <div class="ff-visual-bottom">
+                        <span>01</span>
+                        <span>EXPLORE FLAVORFLOW</span>
+                    </div>
+
+                </div>
+
+                <div class="ff-visual-decoration ff-decoration-one"></div>
+                <div class="ff-visual-decoration ff-decoration-two"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Restaurant Section -->
+        <section class="ff-restaurants" id="restaurants">
+
+            <div class="ff-section-heading">
+
+                <div>
+                    <span class="ff-eyebrow">
+                        FIND YOUR NEXT FAVOURITE
+                    </span>
+
+                    <h2>Explore restaurants</h2>
+
+                    <p>
+                        Discover great places and explore what they serve.
+                    </p>
+                </div>
+
+                <div class="ff-restaurant-count">
+                    <strong>{{ restaurantList|length }}</strong>
+                    <span>restaurants</span>
+                </div>
+
+            </div>
+
+
+            <!-- Restaurant Grid -->
+            <div class="ff-restaurant-grid">
+
+                {% for r in restaurantList %}
+
+                    <article class="ff-restaurant-card">
+
+                        <a href="{% url 'view_menu' r.id username %}"
+                           class="ff-restaurant-photo">
+
+                            <img src="{{ r.picture }}"
+                                 alt="{{ r.name }}"
+                                 loading="lazy">
+
+                            <span class="ff-rating">
+                                <span aria-hidden="true">★</span>
+                                {{ r.rating }}/5
+                            </span>
+
+                        </a>
+
+
+                        <div class="ff-restaurant-info">
+
+                            <h3>{{ r.name }}</h3>
+
+                            <p class="ff-cuisine">
+                                {{ r.cuisine }}
+                            </p>
+
+                            <a href="{% url 'view_menu' r.id username %}"
+                               class="ff-menu-link">
+
+                                <span>Explore menu</span>
+                                <span aria-hidden="true">→</span>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="ff-empty-state">
+
+                        <span class="ff-empty-eyebrow">
+                            COMING SOON
+                        </span>
+
+                        <h3>
+                            Something delicious is on its way.
+                        </h3>
+
+                        <p>
+                            There are no restaurants available right now.
+                            Please check back soon.
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="ff-footer">
+
+            <a href="{% url 'customer_home' username %}"
+               class="ff-footer-logo">
+                Flavor<span>Flow.</span>
+            </a>
+
+            <p>Taste in Motion.</p>
+
+            <small>
+                © 2026 FlavorFlow. All rights reserved.
+            </small>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

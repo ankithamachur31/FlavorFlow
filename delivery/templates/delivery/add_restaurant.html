@@ -1,0 +1,256 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FlavorFlow | Add Restaurant</title>
+
+    <link rel="stylesheet" href="{% static 'delivery/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'delivery/css/admin.css' %}">
+</head>
+
+<body class="admin-body">
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="sidebar-logo">
+                Flavor<span>Flow.</span>
+            </div>
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+               <a href="{% url 'admin_home' %}" class="sidebar-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#" class="sidebar-link active">
+                    <span>＋</span>
+                    Add Restaurant
+                </a>
+
+                <a href="{% url 'open_show_restaurants' %}" class="sidebar-link">
+                    <span>▤</span>
+                    Show Restaurants
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">A</div>
+
+                    <div>
+                        <strong>Administrator</strong>
+                        <small>Admin Account</small>
+                    </div>
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <!-- Header -->
+            <header class="admin-header">
+
+                <div>
+                    <span class="header-label">RESTAURANT MANAGEMENT</span>
+                    <h2>Add New Restaurant</h2>
+                </div>
+
+                <div class="admin-status">
+                    <span></span>
+                    Admin Panel
+                </div>
+
+            </header>
+
+
+            <!-- Welcome Banner -->
+            <section class="admin-welcome">
+
+                <div>
+                    <span class="welcome-tag">GROW YOUR FOOD NETWORK</span>
+
+                    <h1>Bring a new flavour to FlavorFlow! 🍽️</h1>
+
+                    <p>
+                        Register a restaurant and make it
+                        part of our growing food community.
+                    </p>
+                </div>
+
+                <div class="welcome-icon">
+                    🏪
+                </div>
+
+            </section>
+
+
+            <!-- Form Section -->
+            <section class="restaurant-form-section">
+
+                <div class="restaurant-form-heading">
+
+                    <div>
+                        <h3>Restaurant Information</h3>
+
+                        <p>
+                            Enter the details below to register
+                            a new restaurant.
+                        </p>
+                    </div>
+
+                    <span class="required-note">
+                        * Required fields
+                    </span>
+
+                </div>
+
+
+                <form action="{% url 'add_restaurant' %}" method="post">
+
+                    {% csrf_token %}
+
+                    <div class="restaurant-form-grid">
+
+                        <!-- Restaurant Name -->
+                        <div class="form-group">
+
+                            <label for="name">
+                                Restaurant Name <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                placeholder="Enter restaurant name"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Cuisine -->
+                        <div class="form-group">
+
+                            <label for="cuisine">
+                                Cuisine <span>*</span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="cuisine"
+                                name="cuisine"
+                                placeholder="Example: Indian, Chinese, Italian"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Picture URL -->
+                        <div class="form-group full-width">
+
+                            <label for="picture">
+                                Restaurant Picture URL <span>*</span>
+                            </label>
+
+                            <input
+                                type="url"
+                                id="picture"
+                                name="picture"
+                                placeholder="https://example.com/restaurant-image.jpg"
+                                required
+                            >
+
+                            <small class="field-help">
+                                Paste a publicly accessible restaurant image URL.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Rating -->
+                        <div class="form-group">
+
+                            <label for="rating">
+                                Restaurant Rating <span>*</span>
+                            </label>
+
+                            <div class="rating-input">
+
+                                <span>★</span>
+
+                                <input
+                                    type="number"
+                                    id="rating"
+                                    name="rating"
+                                    placeholder="0.0"
+                                    min="0"
+                                    max="5"
+                                    step="0.5"
+                                    required
+                                >
+
+                                <small>/ 5</small>
+
+                            </div>
+
+                            <small class="field-help">
+                                Enter a rating between 0 and 5.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Form Buttons -->
+                    <div class="restaurant-form-actions">
+
+                        <a href="{% url 'open_show_restaurants' %}" class="cancel-btn">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="save-btn">
+                            + Add Restaurant
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer class="admin-footer">
+
+                <p>© 2026 FlavorFlow. Admin Dashboard.</p>
+
+                <span>Taste in Motion. ❤️</span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
