@@ -1,8 +1,14 @@
-# FlavorFlow
+# 🍽️ FlavorFlow
 
-Food Ordering and Delivery Web Application built with Django.
+### Hungry, but can't decide? Just ask. 🤖
 
-**Live demo:** https://ankithh.pythonanywhere.com
+> *"Something spicy under ₹300"*
+
+Type that to **FlavorBot** and it suggests dishes from the restaurant's own menu. Add one to your cart, pay, and track it in your orders.
+
+FlavorFlow is a food ordering and delivery web application built with Django.
+
+### 👉 [Try the live demo](https://ankithh.pythonanywhere.com)
 
 ## Features
 
@@ -91,4 +97,4 @@ This is a student portfolio project. It is not affiliated with or endorsed by an
 
 ## Author
 
-Ankith
+Ankith Amachur
