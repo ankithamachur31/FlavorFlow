@@ -31,8 +31,11 @@ SECRET_KEY = os.environ.get('SECRET_KEY') or 'dev-only-not-secret'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '.pythonanywhere.com']
-
+ALLOWED_HOSTS = [
+    '127.0.0.1',
+    'localhost',
+    '.onrender.com',
+]
 
 # Application definition
 
@@ -136,3 +139,7 @@ MAILERS = {
 
 # Lets Razorpay's bank popup work
 SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin-allow-popups'
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://flavorflow-clad.onrender.com',
+]
